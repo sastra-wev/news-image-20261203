@@ -90,8 +90,12 @@ def icon_kyiv(w, h):
                  (322, 36), (376, 52), (430, 34), (482, 48)]
     for bx, bh in buildings:
         bw = max(30, w // 11)
-        d.rectangle([bx * w // 540, base - bh * h // 84, bx * w // 540 + bw, base],
-                    fill=(52, 56, 66))
+        left = bx * w // 540
+        top = base - bh * h // 84
+        d.rectangle([left, top, left + bw, base], fill=(52, 56, 66))
+        for wy in range(top + 6, base - 8, 11):
+            for wx in range(left + 5, left + bw - 6, 10):
+                d.rectangle([wx, wy, wx + 4, wy + 5], fill=(240, 214, 120))
     cx, cy = int(w * 0.36), int(h * 0.34)
     pts = []
     for i in range(16):
@@ -311,6 +315,7 @@ def build():
 
     # Bottom strip: climate + space briefs
     d.line([36, 854, W - 36, 854], fill=INK, width=2)
+    d.line([512, 866, 512, 942], fill=GREY, width=1)
     img.paste(icon_thermo(48, 62), (52, 868))
     end1 = text_block(d, 116, 868,
                       "CLIMATE: November's heat set a record, about 2.05 C "

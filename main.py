@@ -30,6 +30,8 @@ def main():
     os.makedirs(target_dir, exist_ok=True)
     target = os.path.join(target_dir, OUTPUT_NAME)
     shutil.copyfile(source, target)
+    if os.path.getsize(target) != os.path.getsize(source):
+        raise IOError("copied image is incomplete: size mismatch")
     return 0
 
 
